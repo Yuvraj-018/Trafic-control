@@ -1,0 +1,17 @@
+{
+  "accuracy": 0.998848,
+  "f1_macro": 0.998784,
+  "auc_roc": 0.991032,
+  "prediction_horizon_minutes": 33,
+  "per_class_f1": {
+    "Low": 1.0,
+    "Medium": 0.9996,
+    "High": 0.9984,
+    "Very High": 0.9971
+  },
+  "test_set_size": 3472,
+  "training_sequences": 9084,
+  "high_class_recall": 0.9984,
+  "original_model_accuracy": 0.9994,
+  "accuracy_delta": -0.000552
+}

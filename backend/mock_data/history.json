@@ -1,0 +1,27 @@
+{
+  "location": "Connaught Place",
+  "hours": 24,
+  "count": 48,
+  "series": [
+    {"ts": "2025-05-13T10:00:00Z", "congestion_index": 0.72, "level": 2, "level_label": "High",      "confidence": 0.84},
+    {"ts": "2025-05-13T10:30:00Z", "congestion_index": 0.75, "level": 2, "level_label": "High",      "confidence": 0.85},
+    {"ts": "2025-05-13T11:00:00Z", "congestion_index": 0.69, "level": 2, "level_label": "High",      "confidence": 0.83},
+    {"ts": "2025-05-13T11:30:00Z", "congestion_index": 0.61, "level": 2, "level_label": "High",      "confidence": 0.80},
+    {"ts": "2025-05-13T12:00:00Z", "congestion_index": 0.54, "level": 1, "level_label": "Medium",    "confidence": 0.87},
+    {"ts": "2025-05-13T12:30:00Z", "congestion_index": 0.49, "level": 1, "level_label": "Medium",    "confidence": 0.88},
+    {"ts": "2025-05-13T13:00:00Z", "congestion_index": 0.44, "level": 1, "level_label": "Medium",    "confidence": 0.89},
+    {"ts": "2025-05-13T13:30:00Z", "congestion_index": 0.40, "level": 1, "level_label": "Medium",    "confidence": 0.90},
+    {"ts": "2025-05-13T14:00:00Z", "congestion_index": 0.38, "level": 1, "level_label": "Medium",    "confidence": 0.91},
+    {"ts": "2025-05-13T14:30:00Z", "congestion_index": 0.35, "level": 0, "level_label": "Low",       "confidence": 0.92},
+    {"ts": "2025-05-13T17:00:00Z", "congestion_index": 0.74, "level": 2, "level_label": "High",      "confidence": 0.85},
+    {"ts": "2025-05-13T17:30:00Z", "congestion_index": 0.82, "level": 2, "level_label": "High",      "confidence": 0.84},
+    {"ts": "2025-05-13T18:00:00Z", "congestion_index": 0.89, "level": 3, "level_label": "Very High", "confidence": 0.79},
+    {"ts": "2025-05-13T18:30:00Z", "congestion_index": 0.91, "level": 3, "level_label": "Very High", "confidence": 0.77},
+    {"ts": "2025-05-13T19:00:00Z", "congestion_index": 0.87, "level": 3, "level_label": "Very High", "confidence": 0.78},
+    {"ts": "2025-05-13T19:30:00Z", "congestion_index": 0.80, "level": 2, "level_label": "High",      "confidence": 0.83},
+    {"ts": "2025-05-13T20:00:00Z", "congestion_index": 0.73, "level": 2, "level_label": "High",      "confidence": 0.84},
+    {"ts": "2025-05-13T20:30:00Z", "congestion_index": 0.65, "level": 2, "level_label": "High",      "confidence": 0.85},
+    {"ts": "2025-05-13T21:00:00Z", "congestion_index": 0.55, "level": 1, "level_label": "Medium",    "confidence": 0.87},
+    {"ts": "2025-05-13T21:30:00Z", "congestion_index": 0.48, "level": 1, "level_label": "Medium",    "confidence": 0.88}
+  ]
+}

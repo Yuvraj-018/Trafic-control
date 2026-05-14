@@ -1,0 +1,22 @@
+{
+  "origin": "IGI Airport T3",
+  "destination": "Connaught Place",
+  "path": [
+    "IGI Airport T3",
+    "Dwarka Sector 21",
+    "Karol Bagh",
+    "Connaught Place"
+  ],
+  "path_coords": [
+    [28.5562, 77.1000],
+    [28.5528, 77.0577],
+    [28.6524, 77.1903],
+    [28.6315, 77.2167]
+  ],
+  "preempt_signals": [
+    "Dwarka Sector 21",
+    "Karol Bagh"
+  ],
+  "eta_min": 22.3,
+  "distance_km": 22.3
+}

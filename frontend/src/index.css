@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+:root {
+  --bg-base:        #0d1117;   /* near-black page background */
+  --bg-sidebar:     #161b22;   /* sidebar background */
+  --bg-card:        #1c2333;   /* card/panel background */
+  --bg-card-hover:  #21262d;
+  --bg-border:      #30363d;   /* card borders */
+  --text-primary:   #e6edf3;
+  --text-secondary: #8b949e;
+  --text-muted:     #484f58;
+
+  /* Congestion level colors */
+  --color-low:      #3fb950;   /* green */
+  --color-medium:   #d29922;   /* amber */
+  --color-high:     #f0883e;   /* orange */
+  --color-vhigh:    #f85149;   /* red */
+
+  /* Brand accents */
+  --color-ai:       #58a6ff;   /* AI recommended blue */
+  --color-live:     #3fb950;   /* live dot green */
+  --color-emergency:#f85149;
+
+  /* Sidebar width */
+  --sidebar-w: 240px;
+  --topbar-h:  56px;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Very High marker pulsing ring */
+@keyframes ripple {
+  0%   { box-shadow: 0 0 0 0 rgba(248,81,73,0.6); }
+  70%  { box-shadow: 0 0 0 14px rgba(248,81,73,0); }
+  100% { box-shadow: 0 0 0 0 rgba(248,81,73,0); }
+}
+
+/* Live dot pulse */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.85); }
+}
+
+/* Emergency route dashed polyline */
+@keyframes dash-move {
+  to { stroke-dashoffset: -20; }
+}
+.emergency-path {
+  stroke-dasharray: 10 6;
+  animation: dash-move 0.8s linear infinite;
+}

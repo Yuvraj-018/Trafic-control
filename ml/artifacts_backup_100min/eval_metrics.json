@@ -1,0 +1,20 @@
+{
+  "accuracy": 0.9994,
+  "f1_macro": 0.999,
+  "auc_roc": 1.0,
+  "per_class_f1": {
+    "Low": 1.0,
+    "Medium": 1.0,
+    "High": 0.9972,
+    "Very High": 0.999
+  },
+  "per_class_recall": {
+    "Low": 1.0,
+    "Medium": 1.0,
+    "High": 1.0,
+    "Very High": 0.9979
+  },
+  "test_set_size": 1708,
+  "high_class_recall": 1.0,
+  "high_class_f1": 0.9972
+}

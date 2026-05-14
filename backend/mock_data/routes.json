@@ -1,0 +1,40 @@
+{
+  "origin": "IGI Airport T3",
+  "destination": "Connaught Place",
+  "distance_km": 14.82,
+  "options": [
+    {
+      "label": "Fastest",
+      "description": "Via expressway — fastest but tolled",
+      "color": "blue",
+      "distance_km": 15.6,
+      "eta_min": 28.4,
+      "toll_inr": 85,
+      "congestion_pct": 73.5,
+      "origin": "IGI Airport T3",
+      "destination": "Connaught Place"
+    },
+    {
+      "label": "Economical",
+      "description": "Via local roads — toll-free, longer route",
+      "color": "green",
+      "distance_km": 20.0,
+      "eta_min": 42.1,
+      "toll_inr": 0,
+      "congestion_pct": 73.5,
+      "origin": "IGI Airport T3",
+      "destination": "Connaught Place"
+    },
+    {
+      "label": "AI Recommended",
+      "description": "Adaptive route based on live congestion data",
+      "color": "purple",
+      "distance_km": 16.6,
+      "eta_min": 37.9,
+      "toll_inr": 40,
+      "congestion_pct": 73.5,
+      "origin": "IGI Airport T3",
+      "destination": "Connaught Place"
+    }
+  ]
+}

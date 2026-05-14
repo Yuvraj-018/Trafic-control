@@ -1,0 +1,39 @@
+{
+  "total_locations": 16,
+  "heatmap_points": [
+    [28.6127, 77.2773, 0.72],
+    [28.5665, 77.3270, 0.45],
+    [28.6315, 77.2167, 0.78],
+    [28.4949, 77.0886, 0.91],
+    [28.5618, 77.2975, 0.38],
+    [28.5528, 77.0577, 0.42],
+    [28.6043, 77.4315, 0.22],
+    [28.5562, 77.1000, 0.69],
+    [28.6129, 77.2295, 0.75],
+    [28.6524, 77.1903, 0.88],
+    [28.5676, 77.2434, 0.66],
+    [28.4808, 77.0930, 0.85],
+    [28.4713, 77.5040, 0.19],
+    [28.5707, 77.3219, 0.51],
+    [28.6270, 77.3659, 0.47],
+    [28.6453, 77.3406, 0.28]
+  ],
+  "markers": [
+    {"location": "Akshardham Route",   "level": "High",      "level_int": 2, "congestion_index": 0.72, "speed_kmh": 20, "color": "#ef4444", "lat": 28.6127, "lng": 77.2773},
+    {"location": "Botanical Garden",   "level": "Medium",    "level_int": 1, "congestion_index": 0.45, "speed_kmh": 38, "color": "#f59e0b", "lat": 28.5665, "lng": 77.3270},
+    {"location": "Connaught Place",    "level": "High",      "level_int": 2, "congestion_index": 0.78, "speed_kmh": 15, "color": "#ef4444", "lat": 28.6315, "lng": 77.2167},
+    {"location": "Cyber Hub Gurgaon",  "level": "Very High", "level_int": 3, "congestion_index": 0.91, "speed_kmh": 6,  "color": "#7c3aed", "lat": 28.4949, "lng": 77.0886},
+    {"location": "DND Flyway",         "level": "Medium",    "level_int": 1, "congestion_index": 0.38, "speed_kmh": 43, "color": "#f59e0b", "lat": 28.5618, "lng": 77.2975},
+    {"location": "Dwarka Sector 21",   "level": "Medium",    "level_int": 1, "congestion_index": 0.42, "speed_kmh": 41, "color": "#f59e0b", "lat": 28.5528, "lng": 77.0577},
+    {"location": "Greater Noida West", "level": "Low",       "level_int": 0, "congestion_index": 0.22, "speed_kmh": 55, "color": "#22c55e", "lat": 28.6043, "lng": 77.4315},
+    {"location": "IGI Airport T3",     "level": "High",      "level_int": 2, "congestion_index": 0.69, "speed_kmh": 22, "color": "#ef4444", "lat": 28.5562, "lng": 77.1000},
+    {"location": "India Gate",         "level": "High",      "level_int": 2, "congestion_index": 0.75, "speed_kmh": 18, "color": "#ef4444", "lat": 28.6129, "lng": 77.2295},
+    {"location": "Karol Bagh",         "level": "Very High", "level_int": 3, "congestion_index": 0.88, "speed_kmh": 8,  "color": "#7c3aed", "lat": 28.6524, "lng": 77.1903},
+    {"location": "Lajpat Nagar",       "level": "High",      "level_int": 2, "congestion_index": 0.66, "speed_kmh": 24, "color": "#ef4444", "lat": 28.5676, "lng": 77.2434},
+    {"location": "MG Road Gurgaon",    "level": "Very High", "level_int": 3, "congestion_index": 0.85, "speed_kmh": 11, "color": "#7c3aed", "lat": 28.4808, "lng": 77.0930},
+    {"location": "Pari Chowk",         "level": "Low",       "level_int": 0, "congestion_index": 0.19, "speed_kmh": 57, "color": "#22c55e", "lat": 28.4713, "lng": 77.5040},
+    {"location": "Sector 18 Noida",    "level": "Medium",    "level_int": 1, "congestion_index": 0.51, "speed_kmh": 34, "color": "#f59e0b", "lat": 28.5707, "lng": 77.3219},
+    {"location": "Sector 62 Noida",    "level": "Medium",    "level_int": 1, "congestion_index": 0.47, "speed_kmh": 37, "color": "#f59e0b", "lat": 28.6270, "lng": 77.3659},
+    {"location": "Vaishali Ghaziabad", "level": "Low",       "level_int": 0, "congestion_index": 0.28, "speed_kmh": 50, "color": "#22c55e", "lat": 28.6453, "lng": 77.3406}
+  ]
+}

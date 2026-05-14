@@ -1,0 +1,29 @@
+{
+  "total_predictions": 1536,
+  "very_high_pct": 18.6,
+  "worst_locations": [
+    {"location": "Cyber Hub Gurgaon",  "avg_ci": 0.8924, "readings": 96, "very_high_pct": 62.5},
+    {"location": "Karol Bagh",         "avg_ci": 0.8612, "readings": 96, "very_high_pct": 54.2},
+    {"location": "MG Road Gurgaon",    "avg_ci": 0.8340, "readings": 96, "very_high_pct": 47.9},
+    {"location": "Connaught Place",    "avg_ci": 0.7821, "readings": 96, "very_high_pct": 35.4},
+    {"location": "India Gate",         "avg_ci": 0.7534, "readings": 96, "very_high_pct": 29.2}
+  ],
+  "all_location_stats": [
+    {"location": "Cyber Hub Gurgaon",  "avg_ci": 0.8924, "readings": 96, "very_high_pct": 62.5},
+    {"location": "Karol Bagh",         "avg_ci": 0.8612, "readings": 96, "very_high_pct": 54.2},
+    {"location": "MG Road Gurgaon",    "avg_ci": 0.8340, "readings": 96, "very_high_pct": 47.9},
+    {"location": "Connaught Place",    "avg_ci": 0.7821, "readings": 96, "very_high_pct": 35.4},
+    {"location": "India Gate",         "avg_ci": 0.7534, "readings": 96, "very_high_pct": 29.2},
+    {"location": "Akshardham Route",   "avg_ci": 0.7198, "readings": 96, "very_high_pct": 22.9},
+    {"location": "IGI Airport T3",     "avg_ci": 0.6874, "readings": 96, "very_high_pct": 18.8},
+    {"location": "Lajpat Nagar",       "avg_ci": 0.6612, "readings": 96, "very_high_pct": 14.6},
+    {"location": "Sector 18 Noida",    "avg_ci": 0.5123, "readings": 96, "very_high_pct": 5.2},
+    {"location": "Sector 62 Noida",    "avg_ci": 0.4734, "readings": 96, "very_high_pct": 3.1},
+    {"location": "Botanical Garden",   "avg_ci": 0.4521, "readings": 96, "very_high_pct": 2.1},
+    {"location": "DND Flyway",         "avg_ci": 0.3912, "readings": 96, "very_high_pct": 1.0},
+    {"location": "Dwarka Sector 21",   "avg_ci": 0.4201, "readings": 96, "very_high_pct": 2.1},
+    {"location": "Vaishali Ghaziabad", "avg_ci": 0.2834, "readings": 96, "very_high_pct": 0.0},
+    {"location": "Greater Noida West", "avg_ci": 0.2213, "readings": 96, "very_high_pct": 0.0},
+    {"location": "Pari Chowk",         "avg_ci": 0.1923, "readings": 96, "very_high_pct": 0.0}
+  ]
+}

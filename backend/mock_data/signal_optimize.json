@@ -1,0 +1,23 @@
+{
+  "intersection": "Connaught Place Inner Circle",
+  "before": {
+    "cycle_length_s": 100,
+    "phases": [
+      {"direction": "North-South", "green_s": 22.0, "flow": 600},
+      {"direction": "East-West",   "green_s": 22.0, "flow": 450},
+      {"direction": "Left-Turn N", "green_s": 22.0, "flow": 200},
+      {"direction": "Left-Turn E", "green_s": 22.0, "flow": 150}
+    ]
+  },
+  "after": {
+    "cycle_length_s": 87.5,
+    "phases": [
+      {"direction": "North-South", "green_s": 29.8, "flow": 600},
+      {"direction": "East-West",   "green_s": 22.4, "flow": 450},
+      {"direction": "Left-Turn N", "green_s": 9.9,  "flow": 200},
+      {"direction": "Left-Turn E", "green_s": 7.5,  "flow": 150}
+    ]
+  },
+  "queue_reduction_pct": 18.5,
+  "cycle_savings_s": 12.5
+}
