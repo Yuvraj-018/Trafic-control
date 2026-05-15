@@ -22,10 +22,10 @@ BROADCAST_INTERVAL = 30    # seconds between WebSocket broadcast cycles
 # ─────────────────────────────────────────────────────────────
 LABEL_NAMES  = {0: "Low", 1: "Medium", 2: "High", 3: "Very High"}
 LABEL_COLORS = {
-    0: "#22c55e",   # green
-    1: "#f59e0b",   # amber
-    2: "#ef4444",   # red
-    3: "#7c3aed",   # purple
+    0: "#22c55e",   # green      (Low)
+    1: "#f59e0b",   # amber      (Medium)
+    2: "#f97316",   # orange     (High)
+    3: "#ef4444",   # red        (Very High)
 }
 WEATHER_MAP = {"Clear": 0, "Cloudy": 1, "Fog": 2, "Rain": 3, "Heavy Rain": 4}
 

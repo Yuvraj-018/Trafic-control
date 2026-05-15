@@ -14,7 +14,7 @@ export default function TrafficBar({ level }) {
   const color = levelToColor(level);
 
   return (
-    <div className="w-full mt-4">
+    <div className="w-full mt-3">
       <div className="h-2 w-full bg-slate-800 rounded-full overflow-hidden">
         <div
           className="h-full transition-all duration-500 rounded-full"

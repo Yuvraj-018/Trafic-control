@@ -127,9 +127,9 @@ def bulk_insert_predictions(results: Dict[str, Dict[str, Any]]) -> None:
     for location, data in results.items():
         rows.append(Prediction(
             location    = location,
-            level       = data["level"],
-            level_label = data.get("level_label", LABEL_NAMES.get(data["level"], "Unknown")),
-            cong_index  = round(float(data["cong_index"]), 4),
+            level       = data["level_int"],
+            level_label = data.get("level", LABEL_NAMES.get(data.get("level_int", 0), "Unknown")),
+            cong_index  = round(float(data.get("congestion_index", data.get("cong_index", 0.0))), 4),
             confidence  = round(float(data.get("confidence", 0.0)), 4),
             created_at  = now,
         ))

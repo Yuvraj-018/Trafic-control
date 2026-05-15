@@ -2,18 +2,40 @@ import { useLocation } from "react-router-dom";
 import { useClock } from "../../hooks/useClock";
 import LiveDot from "../shared/LiveDot";
 import { MapPin, Bell, Settings, MoreVertical, ChevronDown } from "lucide-react";
-import { useContext } from "react";
+import { useContext, useEffect, useState } from "react";
 import { CityContext } from "./PageShell";
 import { CITIES } from "../../lib/mockData";
+
+function useHealthCheck() {
+  const [modelReady, setModelReady] = useState(null); // null = unknown
+
+  useEffect(() => {
+    const check = async () => {
+      try {
+        const res = await fetch('/health');
+        const data = await res.json();
+        setModelReady(data.model_ready ?? false);
+      } catch {
+        setModelReady(false);
+      }
+    };
+    check();
+    const id = setInterval(check, 30000);
+    return () => clearInterval(id);
+  }, []);
+
+  return modelReady;
+}
 
 export default function TopBar({ connected, alertCount }) {
   const location = useLocation();
   const isDashboard = location.pathname === '/dashboard';
   const time = useClock();
   const { city, setCity } = useContext(CityContext);
+  const modelReady = useHealthCheck();
 
   return (
-    <div 
+    <div
       className="fixed top-0 right-0 h-[var(--topbar-h)] bg-[var(--bg-base)] border-b border-[var(--bg-border)] flex items-center justify-between px-6 z-40"
       style={{ width: 'calc(100% - var(--sidebar-w))' }}
     >
@@ -21,13 +43,13 @@ export default function TopBar({ connected, alertCount }) {
       <div className="flex items-center gap-6">
         <div className="flex items-center gap-3">
           <LiveDot />
-          <h1 className="font-bold text-white tracking-wide">Smart Traffic Congestion Predictor</h1>
+          <h1 className="font-bold text-white tracking-wide">SmartTraffic Delhi NCR</h1>
         </div>
-        
+
         {isDashboard && (
           <div className="relative flex items-center gap-2 text-sm text-[var(--text-secondary)] bg-[var(--bg-card)] px-3 py-1 rounded-full border border-[var(--bg-border)] hover:border-gray-500 transition-colors">
             <MapPin size={14} />
-            <select 
+            <select
               className="bg-transparent text-[var(--text-secondary)] outline-none cursor-pointer appearance-none pr-4"
               value={city.id}
               onChange={(e) => {
@@ -49,10 +71,16 @@ export default function TopBar({ connected, alertCount }) {
       {/* Right Area */}
       <div className="flex items-center gap-5">
         <div className="text-xs font-medium text-[var(--text-secondary)] tracking-wide">{time}</div>
-        
+
         {isDashboard && connected && (
-          <div className="px-2 py-0.5 rounded-full bg-green-900/30 text-green-400 border border-green-800/50 text-xs font-medium tracking-wide">
-            AI Active
+          <div className={`px-2 py-0.5 rounded-full border text-xs font-medium tracking-wide ${
+            modelReady === true
+              ? "bg-green-900/30 text-green-400 border-green-800/50"
+              : modelReady === false
+                ? "bg-amber-900/30 text-amber-400 border-amber-800/50"
+                : "bg-gray-900/30 text-gray-400 border-gray-800/50"
+          }`}>
+            {modelReady === true ? "AI Active" : modelReady === false ? "Mock Mode" : "Checking…"}
           </div>
         )}
 

@@ -40,6 +40,7 @@ def history():
 
     since = datetime.datetime.utcnow() - datetime.timedelta(hours=hours)
     db    = SessionLocal()
+    series = []
     try:
         rows = (
             db.query(Prediction)
@@ -57,6 +58,8 @@ def history():
             }
             for row in rows
         ]
+    except Exception as exc:
+        print(f"[History] DB unavailable: {exc}")
     finally:
         db.close()
 
@@ -74,10 +77,12 @@ def stats():
         return _serve_mock("stats.json")
 
     db = SessionLocal()
+    total          = 0
+    very_high_pct  = 0.0
+    location_stats = []
     try:
         total = db.query(func.count(Prediction.id)).scalar() or 0
 
-        # Aggregate per location
         agg_rows = (
             db.query(
                 Prediction.location,
@@ -88,7 +93,6 @@ def stats():
             .all()
         )
 
-        # Very High counts per location
         vh_rows = (
             db.query(
                 Prediction.location,
@@ -100,7 +104,6 @@ def stats():
         )
         vh_map = {r.location: r.vh_count for r in vh_rows}
 
-        location_stats = []
         for row in agg_rows:
             vh_count = vh_map.get(row.location, 0)
             location_stats.append({
@@ -115,6 +118,8 @@ def stats():
         very_high_total = db.query(func.count(Prediction.id)).filter(Prediction.level == 3).scalar() or 0
         very_high_pct   = round(very_high_total / max(total, 1) * 100, 1)
 
+    except Exception as exc:
+        print(f"[Stats] DB unavailable: {exc}")
     finally:
         db.close()
 

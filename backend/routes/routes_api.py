@@ -3,9 +3,10 @@
 import os
 import json
 from flask import Blueprint, request, jsonify
+import networkx as nx
 
 from config import LOCATIONS, DISTANCE_MATRIX
-from services.broadcaster import get_last_broadcast
+from services.broadcaster import get_last_broadcast, get_cached_graph
 
 bp = Blueprint("routes_api", __name__)
 
@@ -38,6 +39,19 @@ def _validate_location(loc: str) -> str:
     return loc if loc in LOCATIONS else "Connaught Place"
 
 
+def _graph_path(G, origin: str, dest: str, weight: str) -> list:
+    if G is None:
+        return [origin, dest]
+    try:
+        return nx.dijkstra_path(G, origin, dest, weight=weight)
+    except (nx.NetworkXNoPath, nx.NodeNotFound):
+        return [origin, dest]
+
+
+def _to_coords(path: list) -> list:
+    return [[LOCATIONS[loc][0], LOCATIONS[loc][1]] for loc in path if loc in LOCATIONS]
+
+
 def _serve_mock(filename: str):
     path = os.path.join(MOCK_DIR, filename)
     if os.path.exists(path):
@@ -63,6 +77,7 @@ def get_routes():
     orig_ci = broadcast.get(origin, {}).get("congestion_index", 0.5)
     dest_ci = broadcast.get(dest,   {}).get("congestion_index", 0.5)
     avg_ci  = (orig_ci + dest_ci) / 2
+    orig_lvl = broadcast.get(origin, {}).get("level", "Medium")
 
     tolls = _TOLL_TABLE.get((origin, dest), _DEFAULT_TOLL)
 
@@ -78,37 +93,70 @@ def get_routes():
     eco_eta  = round(eco_dist  / eco_speed  * 60, 1)
     ai_eta   = round(eco_eta * 0.9 if avg_ci > 0.7 else fast_eta * 1.1, 1)
 
+    # Path computation via NetworkX graph
+    G = get_cached_graph()
+    fast_path = _graph_path(G, origin, dest, "distance")
+    ai_path   = _graph_path(G, origin, dest, "weight")
+    eco_path  = fast_path  # eco uses same geographic path but via local roads
+
+    saved_toll = tolls["fast"] - tolls["ai"]
+    saved_min  = round(eco_eta - ai_eta, 1)
+    why_ai = (
+        f"Avoids {orig_lvl} congestion near {origin} predicted in next 33 min. "
+        f"Saves ₹{saved_toll} vs fastest"
+        + (f" with only {saved_min} min extra." if saved_min > 0 else ".")
+    )
+
     options = [
         {
             "label":          "Fastest",
+            "route_name":     f"Expressway via {fast_path[1] if len(fast_path) > 2 else dest}",
             "description":    "Via expressway — fastest but tolled",
             "color":          "blue",
             "distance_km":    fast_dist,
             "eta_min":        fast_eta,
             "toll_inr":       tolls["fast"],
+            "fuel_litres":    round(fast_dist * 0.08, 1),
+            "co2_kg":         None,
             "congestion_pct": round(avg_ci * 100, 1),
+            "traffic_level":  orig_lvl,
+            "path":           fast_path,
+            "path_coords":    _to_coords(fast_path),
             "origin":         origin,
             "destination":    dest,
         },
         {
             "label":          "Economical",
+            "route_name":     f"Local roads via {eco_path[1] if len(eco_path) > 2 else origin}",
             "description":    "Via local roads — toll-free, longer route",
             "color":          "green",
             "distance_km":    eco_dist,
             "eta_min":        eco_eta,
             "toll_inr":       tolls["eco"],
+            "fuel_litres":    round(eco_dist * 0.08, 1),
+            "co2_kg":         round((eco_dist - fast_dist) * 0.08 * 2.31, 1),
             "congestion_pct": round(avg_ci * 100, 1),
+            "traffic_level":  orig_lvl,
+            "path":           eco_path,
+            "path_coords":    _to_coords(eco_path),
             "origin":         origin,
             "destination":    dest,
         },
         {
             "label":          "AI Recommended",
+            "route_name":     f"AI route via {ai_path[1] if len(ai_path) > 2 else dest}",
             "description":    "Adaptive route based on live congestion data",
             "color":          "purple",
             "distance_km":    ai_dist,
             "eta_min":        ai_eta,
             "toll_inr":       tolls["ai"],
+            "fuel_litres":    round(ai_dist * 0.08, 1),
+            "co2_kg":         None,
             "congestion_pct": round(avg_ci * 100, 1),
+            "traffic_level":  orig_lvl,
+            "why_ai":         why_ai,
+            "path":           ai_path,
+            "path_coords":    _to_coords(ai_path),
             "origin":         origin,
             "destination":    dest,
         },

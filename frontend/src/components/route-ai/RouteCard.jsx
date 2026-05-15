@@ -1,4 +1,4 @@
-import { Clock, Droplet, Sparkles } from "lucide-react";
+import { Clock, Droplet, Sparkles, Leaf } from "lucide-react";
 import { cn } from "../../lib/utils";
 import TrafficBar from "../shared/TrafficBar";
 
@@ -48,13 +48,20 @@ export default function RouteCard({ option, isAI, delayClass = "" }) {
             <Droplet size={16} />
             <span className="text-sm">Fuel est.</span>
           </div>
-          <span className="font-bold text-white">{option.fuel_litres} L</span>
+          <span className="font-bold text-white">{option.fuel_litres != null ? `${option.fuel_litres} L` : '—'}</span>
         </div>
       </div>
 
       {isAI && option.why_ai && (
         <div className="bg-[var(--color-ai)]/10 border border-[var(--color-ai)]/20 p-3 rounded text-xs text-blue-200 mb-4 leading-relaxed">
           {option.why_ai}
+        </div>
+      )}
+
+      {option.label === "Economical Route" && option.co2_kg != null && (
+        <div className="flex items-center gap-1.5 text-xs text-green-400 bg-green-900/20 border border-green-800/40 rounded px-2 py-1 mb-3">
+          <Leaf size={12} />
+          Saves {option.co2_kg.toFixed(1)} kg CO₂ vs fastest route
         </div>
       )}
 

@@ -1,0 +1,45 @@
+# Environment variables — NEVER commit these
+.env
+.env.local
+.env.*.local
+backend/.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+.pytest_cache/
+.mypy_cache/
+
+# ML artifacts (large binary files)
+ml/artifacts/*.pkl
+ml/artifacts/*.keras
+ml/artifacts/*.npy
+ml/artifacts_backup_100min/*.pkl
+ml/artifacts_backup_100min/*.keras
+ml/artifacts_backup_100min/*.npy
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Docker volumes (local only)
+pg_data/

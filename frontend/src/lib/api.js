@@ -17,4 +17,7 @@ export const api = {
 
   getStats: () =>
     http.get('/stats'),
+
+  getMLMetrics: () =>
+    http.get('/ml-metrics'),
 };

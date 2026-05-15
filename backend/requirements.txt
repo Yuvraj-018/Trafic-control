@@ -29,8 +29,8 @@ networkx>=3.2.0
 # ── Background scheduler
 apscheduler>=3.10.0
 
-# ── OpenAI chatbot (optional)
-openai>=1.10.0
+# ── LLM chatbot via OpenRouter (optional)
+requests>=2.31.0
 
 # ── Utilities
 python-dotenv>=1.0.0

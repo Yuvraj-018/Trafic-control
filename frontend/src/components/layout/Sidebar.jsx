@@ -28,9 +28,9 @@ export default function Sidebar() {
       <div className="h-[var(--topbar-h)] px-6 flex flex-col justify-center border-b border-[var(--bg-border)]">
         <div className="flex items-center gap-2">
           <Grid size={18} className="text-blue-500" />
-          <span className="font-bold text-white text-sm">City Control</span>
+          <span className="font-bold text-white text-sm">SmartTraffic</span>
         </div>
-        <span className="text-[10px] text-[var(--text-muted)] font-mono tracking-widest mt-0.5 uppercase">{city.name} CENTRAL</span>
+        <span className="text-[10px] text-[var(--text-muted)] font-mono tracking-widest mt-0.5 uppercase">Delhi NCR Command</span>
       </div>
 
       {/* Nav Items */}

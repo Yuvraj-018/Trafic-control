@@ -1,34 +1,34 @@
-import { useContext, useEffect, useState } from "react";
+import { useContext } from "react";
 import { Bell, TriangleAlert } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { TrafficContext } from "../layout/PageShell";
 
 const MOCK_ALERTS = [
-  { id: '1', type: 'critical', location: 'GT Road', message: 'Severe gridlock detected. Rerouting traffic.', confidence: 0.95, created_at: new Date().toISOString() },
-  { id: '2', type: 'warning', location: 'MG Road', message: 'Traffic building up. Expect delays of 15m.', confidence: 0.88, created_at: new Date(Date.now() - 300000).toISOString() },
+  { id: '1', type: 'critical', location: 'DND Flyway',       message: 'Very High congestion detected. Rerouting traffic.', confidence: 0.95, ts: new Date().toISOString() },
+  { id: '2', type: 'warning',  location: 'Connaught Place',  message: 'Traffic building up. Expect delays of 15m.',        confidence: 0.88, ts: new Date(Date.now() - 300000).toISOString() },
 ];
+
+function timeAgo(tsStr) {
+  const diff = Math.floor((Date.now() - new Date(tsStr).getTime()) / 1000);
+  if (diff < 60)  return `${diff}s ago`;
+  if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
+  return `${Math.floor(diff / 3600)}h ago`;
+}
+
+const BORDER_COLOR = { critical: "#ef4444", warning: "#f97316", info: "#3b82f6" };
+const BG_CLASS     = { critical: "bg-red-900/10",  warning: "bg-amber-900/10",  info: "bg-blue-900/10"  };
+const TEXT_CLASS   = { critical: "text-red-400",   warning: "text-amber-400",   info: "text-blue-400"   };
 
 export default function AlertsFeed() {
   const { alerts, connected } = useContext(TrafficContext);
-  const displayAlerts = (connected && alerts.length > 0) ? alerts.slice(0, 3) : MOCK_ALERTS;
 
-  const getTypeColor = (type) => {
-    switch (type) {
-      case 'critical': return 'border-red-500 text-red-500';
-      case 'warning': return 'border-amber-500 text-amber-500';
-      case 'info': return 'border-blue-500 text-blue-500';
-      default: return 'border-gray-500 text-gray-500';
-    }
-  };
-
-  const getBgColor = (type) => {
-    switch (type) {
-      case 'critical': return 'bg-red-900/10 border-red-500/20';
-      case 'warning': return 'bg-amber-900/10 border-amber-500/20';
-      case 'info': return 'bg-blue-900/10 border-blue-500/20';
-      default: return 'bg-gray-900/10 border-gray-500/20';
-    }
-  };
+  // Backend sends { type, location, message, ts }; normalize id for key
+  const raw = (connected && alerts.length > 0) ? alerts.slice(0, 5) : MOCK_ALERTS;
+  const displayAlerts = raw.map((a, i) => ({
+    ...a,
+    id: a.id ?? `${i}-${a.ts ?? i}`,
+    ts: a.ts ?? a.created_at ?? new Date().toISOString(),
+  }));
 
   return (
     <div className="bg-[var(--bg-card)] border border-[var(--bg-border)] rounded-lg p-5 flex-1 flex flex-col min-h-[300px]">
@@ -45,15 +45,19 @@ export default function AlertsFeed() {
               initial={{ x: 30, opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
               exit={{ opacity: 0 }}
-              className={`p-3 rounded border-l-4 border flex gap-3 ${getBgColor(alert.type)} ${getTypeColor(alert.type).split(' ')[0]}`}
+              className={`p-3 rounded border-l-4 flex gap-3 ${BG_CLASS[alert.type] ?? 'bg-gray-900/10'}`}
+              style={{ borderLeftColor: BORDER_COLOR[alert.type] ?? '#94a3b8' }}
             >
-              <TriangleAlert size={16} className={`mt-0.5 shrink-0 ${getTypeColor(alert.type).split(' ')[1]}`} />
-              <div className="flex flex-col gap-1">
+              <TriangleAlert size={16} className={`mt-0.5 shrink-0 ${TEXT_CLASS[alert.type] ?? 'text-gray-400'}`} />
+              <div className="flex flex-col gap-1 min-w-0">
                 <span className="font-bold text-white text-sm leading-tight">
-                  {alert.location}: {alert.message}
+                  {alert.location}
                 </span>
-                <div className="flex items-center gap-2 text-[10px] text-[var(--text-secondary)] font-mono">
-                  <span>{new Date(alert.created_at).toLocaleTimeString()}</span>
+                <span className={`text-xs leading-snug ${TEXT_CLASS[alert.type] ?? 'text-gray-300'}`}>
+                  {alert.message}
+                </span>
+                <div className="flex items-center gap-2 text-[10px] text-[var(--text-secondary)] font-mono mt-0.5">
+                  <span>{timeAgo(alert.ts)}</span>
                   {alert.confidence && (
                     <>
                       <span>·</span>

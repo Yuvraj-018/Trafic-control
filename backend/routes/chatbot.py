@@ -1,9 +1,11 @@
-"""routes/chatbot.py — POST /api/chatbot (rate-limited, OpenAI with canned fallback)"""
+"""routes/chatbot.py — POST /api/chatbot (rate-limited, OpenRouter with canned fallback)"""
 
 import os
 import json
 import time
 import threading
+
+import requests
 from flask import Blueprint, request, jsonify
 
 from config import LOCATION_NAMES
@@ -11,11 +13,19 @@ from services.broadcaster import get_last_broadcast
 
 bp = Blueprint("chatbot", __name__)
 
-MOCK_MODE   = os.getenv("MOCK_MODE", "false").lower() in ("1", "true", "yes")
-MOCK_DIR    = os.path.join(os.path.dirname(os.path.dirname(__file__)), "mock_data")
-OPENAI_KEY  = os.getenv("OPENAI_API_KEY", "")
+MOCK_MODE       = os.getenv("MOCK_MODE", "false").lower() in ("1", "true", "yes")
+MOCK_DIR        = os.path.join(os.path.dirname(os.path.dirname(__file__)), "mock_data")
+OPENROUTER_KEY  = os.getenv("OPENROUTER_API_KEY", "")
 
-# ─── Rate limiting: 1 req / 2 s per IP ────────────────────────
+_OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
+_MODEL          = "deepseek/deepseek-v4-flash:free"
+
+if OPENROUTER_KEY:
+    print(f"[Chatbot] OpenRouter ready — model: {_MODEL}")
+else:
+    print("[Chatbot] OPENROUTER_API_KEY not set — will use canned responses only")
+
+# ── Rate limiting: 1 req / 2 s per IP ────────────────────────────────────────
 _rl_lock:  threading.Lock = threading.Lock()
 _rl_store: dict           = {}
 _RATE_LIMIT_S = 2.0
@@ -30,8 +40,7 @@ def _is_rate_limited(ip: str) -> bool:
         _rl_store[ip] = now
         if len(_rl_store) > 500:
             cutoff = now - 60
-            stale  = [k for k, v in _rl_store.items() if v < cutoff]
-            for k in stale:
+            for k in [k for k, v in _rl_store.items() if v < cutoff]:
                 del _rl_store[k]
     return False
 
@@ -62,7 +71,7 @@ def _canned_response(message: str, broadcast: dict) -> str:
     if any(k in msg for k in ["route", "way", "path", "alternate", "go to"]):
         return (
             f"For routes via {loc}, congestion is currently {lvl}. "
-            "Use /api/routes for AI-optimized turn-by-turn alternatives."
+            "Use the Route AI panel for AI-optimized alternatives."
         )
     if any(k in msg for k in ["speed", "fast", "slow", "kmh", "km/h"]):
         return (
@@ -92,6 +101,49 @@ def _canned_response(message: str, broadcast: dict) -> str:
     )
 
 
+def _build_system_prompt(broadcast: dict) -> str:
+    context = "\n".join(
+        f"{loc}: {d['level']} (CI={d['congestion_index']:.2f}, speed={d['speed_kmh']} km/h)"
+        for loc, d in broadcast.items()
+    )
+    return (
+        "You are a Delhi NCR traffic assistant for SmartTraffic. "
+        "Your AI model predicts congestion 33 minutes ahead using LSTM + XGBoost.\n\n"
+        "Live traffic data:\n" + context + "\n\n"
+        "Rules: Be concise (2-3 sentences). Use numbers from the data. "
+        "Always mention predictions are '33 minutes ahead'. "
+        "Never mention OpenAI, GPT, Gemini, or any AI provider name."
+    )
+
+
+def _call_openrouter(message: str, broadcast: dict) -> str:
+    """Call OpenRouter API. Returns reply text or raises on failure."""
+    headers = {
+        "Authorization": f"Bearer {OPENROUTER_KEY}",
+        "Content-Type":  "application/json",
+        "HTTP-Referer":  "https://smarttraffic-delhi.app",
+        "X-Title":       "SmartTraffic Delhi NCR",
+    }
+    payload = {
+        "model": _MODEL,
+        "messages": [
+            {"role": "system", "content": _build_system_prompt(broadcast)},
+            {"role": "user",   "content": message},
+        ],
+        "max_tokens":  200,
+        "temperature": 0.4,
+    }
+    resp = requests.post(_OPENROUTER_URL, headers=headers, json=payload, timeout=10)
+    resp.raise_for_status()
+    data    = resp.json()
+    message = data["choices"][0]["message"]
+    # Some reasoning models set content=None and put the answer in reasoning
+    content = message.get("content") or message.get("reasoning") or ""
+    if not content:
+        raise ValueError("Empty response from model")
+    return content.strip()
+
+
 def _serve_mock(filename: str):
     path = os.path.join(MOCK_DIR, filename)
     if os.path.exists(path):
@@ -118,43 +170,31 @@ def chatbot():
     broadcast = get_last_broadcast()
     if not broadcast:
         return jsonify({
-            "response": "System is initializing, please retry in a few seconds.",
-            "source":   "system",
+            "response":          "System is initializing, please retry in a few seconds.",
+            "source":            "system",
+            "location_detected": None,
         })
 
-    # Build context string (zero extra prediction calls)
-    context = "\n".join(
-        f"{loc}: {d['level']} (CI={d['congestion_index']:.2f}, speed={d['speed_kmh']} km/h)"
-        for loc, d in broadcast.items()
-    )
+    location_detected = _detect_location(message)
+    reply  = None
+    source = "canned"
 
-    if OPENAI_KEY:
+    # ── Try OpenRouter ────────────────────────────────────────────────────────
+    if OPENROUTER_KEY:
         try:
-            import openai
-            client   = openai.OpenAI(api_key=OPENAI_KEY, timeout=8.0)
-            response = client.chat.completions.create(
-                model="gpt-4o-mini",
-                messages=[
-                    {
-                        "role": "system",
-                        "content": (
-                            "You are a Delhi NCR traffic assistant. "
-                            "Live traffic data:\n" + context +
-                            "\nBe concise. Use actual numbers from the data."
-                        ),
-                    },
-                    {"role": "user", "content": message},
-                ],
-                max_tokens=250,
-            )
-            return jsonify({
-                "response": response.choices[0].message.content.strip(),
-                "source":   "openai",
-            })
+            reply  = _call_openrouter(message, broadcast)
+            source = "openrouter"
         except Exception as exc:
-            print(f"[Chatbot] OpenAI failed: {exc} — falling back to canned response")
+            print(f"[Chatbot] OpenRouter error: {exc} — falling back to canned")
+            reply = None
+
+    # ── Canned fallback ───────────────────────────────────────────────────────
+    if not reply:
+        reply  = _canned_response(message, broadcast)
+        source = "canned"
 
     return jsonify({
-        "response": _canned_response(message, broadcast),
-        "source":   "canned",
+        "response":          reply,
+        "source":            source,
+        "location_detected": location_detected,
     })

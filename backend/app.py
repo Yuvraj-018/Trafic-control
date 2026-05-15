@@ -16,9 +16,12 @@ sys.path.insert(0, BACKEND_DIR)
 from dotenv import load_dotenv
 load_dotenv()
 
-from flask import Flask, jsonify
+import json
+from flask import Flask, jsonify, send_from_directory
 from flask_cors import CORS
 from flask_socketio import SocketIO, emit
+
+_ML_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'ml', 'artifacts')
 
 from apscheduler.schedulers.background import BackgroundScheduler
 
@@ -62,6 +65,25 @@ def on_connect():
 @socketio.on("disconnect")
 def on_disconnect():
     print("[WS] Client disconnected")
+
+
+# ─── ML artifact routes ───────────────────────────────────────
+@app.route("/api/ml-metrics")
+def ml_metrics():
+    for fname in ("eval_metrics_33min.json", "eval_metrics.json"):
+        path = os.path.join(_ML_DIR, fname)
+        if os.path.exists(path):
+            with open(path) as f:
+                return jsonify(json.load(f))
+    return jsonify({"error": "metrics not found"}), 404
+
+
+@app.route("/api/ml-artifact/<filename>")
+def ml_artifact(filename):
+    allowed = {"feature_importance.png", "confusion_matrix.png", "training_curve.png"}
+    if filename not in allowed:
+        return jsonify({"error": "not found"}), 404
+    return send_from_directory(_ML_DIR, filename)
 
 
 # ─── Health check ─────────────────────────────────────────────

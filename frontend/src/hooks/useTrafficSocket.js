@@ -9,8 +9,10 @@ export function useTrafficSocket() {
 
   useEffect(() => {
     const socket = io('http://localhost:5000', {
-      transports: ['websocket'],
-      reconnectionDelay: 2000,
+      transports: ['websocket', 'polling'],
+      reconnection: true,
+      reconnectionDelay: 1000,
+      reconnectionAttempts: Infinity,
     });
     socketRef.current = socket;
 
